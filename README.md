@@ -1,59 +1,39 @@
-# BuzzfeedClone
+# BuzzFeed Clone
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Um quiz no estilo BuzzFeed, feito em Angular para praticar os conceitos básicos do framework. O usuário responde a uma série de perguntas e, no final, descobre se seria **herói ou vilão**.
 
-## Development server
+## Funcionalidades
 
-To start a local development server, run:
+- Perguntas e respostas carregadas de um arquivo JSON
+- Avanço automático para a próxima pergunta ao escolher uma opção
+- Resultado calculado pela resposta mais escolhida
 
-```bash
-ng serve
+## Tecnologias
+
+- [Angular](https://angular.dev/) 22 (standalone components)
+- TypeScript
+- CSS
+
+## Estrutura
+
+```
+src/app/
+├── components/quizz/   # Componente do quiz (perguntas, opções e resultado)
+└── pages/home/         # Página inicial que exibe o quiz
+public/assets/
+├── data/quizz_questions.json   # Título, perguntas e resultados do quiz
+└── imgs/logo.png
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Como rodar
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Depois é só abrir `http://localhost:4200/` no navegador.
 
-```bash
-ng generate --help
-```
+## Personalizando o quiz
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Para criar um quiz diferente, edite `public/assets/data/quizz_questions.json`. Cada opção tem um `alias` (por exemplo, `A` ou `B`), e o alias mais escolhido define qual texto de `results` aparece no final.
